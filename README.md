@@ -36,7 +36,8 @@ python -m pytest
 ```
 ## Data
 
-The project will use the Olist Brazilian e-commerce dataset, which is not included here.
+The project uses the Olist Brazilian e-commerce dataset, which is not included here.
+See [data/README.md](data/README.md) for the source, licence and download steps.
 
 ## About
 
