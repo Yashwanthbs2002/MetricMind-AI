@@ -22,6 +22,18 @@ groups explain the change, and return one of three verdicts:
 
 Python, PostgreSQL, scikit-learn, FastAPI, Streamlit, Gemini, LangChain, ChromaDB, Docker
 
+## Getting started (Windows PowerShell)
+
+Requires Python 3.13.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -e .
+Copy-Item .env.example .env
+python -m pytest
+```
 ## Data
 
 The project will use the Olist Brazilian e-commerce dataset, which is not included here.
