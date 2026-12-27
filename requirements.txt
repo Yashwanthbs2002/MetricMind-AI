@@ -1,0 +1,5 @@
+# Settings
+pydantic-settings==2.16.4
+
+# Testing
+pytest==9.2.0

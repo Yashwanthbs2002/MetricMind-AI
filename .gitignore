@@ -17,3 +17,4 @@ data/processed/*
 # Windows, macOS and editor
 .DS_Store
 .vscode/
+*.egg-info/
