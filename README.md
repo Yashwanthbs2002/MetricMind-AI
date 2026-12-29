@@ -34,6 +34,24 @@ python -m pip install -e .
 Copy-Item .env.example .env
 python -m pytest
 ```
+## Database setup
+
+Requires PostgreSQL 18. In `psql`, as an administrator:
+
+```text
+CREATE ROLE metricmind_app LOGIN;
+\password metricmind_app
+CREATE DATABASE metricmind OWNER metricmind_app;
+```
+
+Put the password in `.env` as `DB_PASSWORD`, then run:
+
+```powershell
+python -m metricmind.database.create_tables
+```
+
+The design is explained in [docs/database-schema.md](docs/database-schema.md).
+
 ## Data
 
 The project uses the Olist Brazilian e-commerce dataset, which is not included here.

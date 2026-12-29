@@ -21,6 +21,12 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     gemini_api_key: SecretStr | None = None
 
+    db_host: str = "localhost"
+    db_port: int = 5432
+    db_name: str = "metricmind"
+    db_user: str = "metricmind_app"
+    db_password: SecretStr | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -1,6 +1,8 @@
 # Database schema
 
-Status: designed, not yet created in PostgreSQL.
+Status: the tables can be created and their rules are tested. No data is loaded yet.
+
+Create them with `python -m metricmind.database.create_tables`.
 
 The tables are defined in [sql/001_create_tables.sql](../sql/001_create_tables.sql).
 
