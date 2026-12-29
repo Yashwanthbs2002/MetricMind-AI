@@ -1,12 +1,13 @@
 # Database schema
 
-Status: the tables can be created and their rules are tested. No data is loaded yet.
+Status: the tables can be created, and the Olist files can be loaded with `python -m metricmind.ingestion.load_data`.
 
 Create them with `python -m metricmind.database.create_tables`.
 
 The tables are defined in [sql/001_create_tables.sql](../sql/001_create_tables.sql).
 
 - `core` holds clean business data.
+- `staging` holds incoming rows as plain text, before they are checked.
 - `audit` holds the history of each load and every rejected row.
 
 ```mermaid

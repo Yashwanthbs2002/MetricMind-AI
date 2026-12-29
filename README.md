@@ -2,7 +2,7 @@
 
 AI-powered business metric monitoring, anomaly detection and root cause investigation.
 
-> Status: in development. Project setup is in progress; no features are built yet.
+> Status: in development. The data can be loaded into PostgreSQL. Monitoring and AI features are not built yet.
 
 ## The problem
 
@@ -34,6 +34,7 @@ python -m pip install -e .
 Copy-Item .env.example .env
 python -m pytest
 ```
+
 ## Database setup
 
 Requires PostgreSQL 18. In `psql`, as an administrator:
@@ -51,6 +52,19 @@ python -m metricmind.database.create_tables
 ```
 
 The design is explained in [docs/database-schema.md](docs/database-schema.md).
+
+## Load the data
+
+Put the Olist CSV files in `data/raw`, then run:
+
+```powershell
+python -m metricmind.ingestion.load_data
+```
+
+The command is safe to run again. Rows that break a rule are saved in
+`audit.rejected_rows` with their reasons, and each run is recorded in `audit.load_runs`.
+
+The loader tests need a second database, `metricmind_test`, owned by `metricmind_app`.
 
 ## Data
 
