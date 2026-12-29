@@ -1,0 +1,10 @@
+[server]
+# Do not ask for an email address at the first start. start.ps1 opens the browser.
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"

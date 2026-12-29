@@ -11,6 +11,7 @@ SQL_FOLDER = PROJECT_ROOT / "sql"
 SCHEMA_FILES = {
     "core": "001_create_tables.sql",
     "staging": "002_create_staging.sql",
+    "analytics": "003_create_analytics.sql",
 }
 
 
@@ -34,7 +35,7 @@ def main() -> None:
         print("Tables already exist. Nothing changed.")
 
     inspector = inspect(engine)
-    for schema in ("core", "audit", "staging"):
+    for schema in ("core", "audit", "staging", "analytics"):
         print(f"{schema}: {len(inspector.get_table_names(schema=schema))} tables")
 
 

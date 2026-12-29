@@ -11,4 +11,8 @@ The data files are not included in this repository. To get them:
 2. Unzip it into `data/raw`. There should be nine CSV files.
 
 Folders: `raw` holds the original files, which are never edited. `processed` holds
-cleaned files. `sample` holds small examples that are safe to share.
+files that the application makes, such as the document index.
+
+No Kaggle account? `python -m metricmind.ingestion.sample_data` writes small, invented files in
+the same format to `data/processed/sample`. Load them with
+`python -m metricmind.ingestion.load_data --folder data/processed/sample`.

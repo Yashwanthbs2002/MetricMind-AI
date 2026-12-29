@@ -1,0 +1,52 @@
+{
+  "test_days": 203,
+  "runs": 30,
+  "changed_days_in_test": 508,
+  "results": {
+    "statistical": {
+      "threshold": 2.264,
+      "precision": 0.875,
+      "recall": 0.484,
+      "f1": 0.624,
+      "roc_auc": 0.884,
+      "recall_by_change": {
+        "drop 60%": 0.765,
+        "drop 40%": 0.485,
+        "drop 25%": 0.196,
+        "rise 50%": 0.292,
+        "rise 100%": 0.679
+      },
+      "false_alarms_per_30_untouched_days": 0.3
+    },
+    "isolation_forest": {
+      "threshold": 0.565,
+      "precision": 0.551,
+      "recall": 0.522,
+      "f1": 0.536,
+      "roc_auc": 0.912,
+      "recall_by_change": {
+        "drop 60%": 1.0,
+        "drop 40%": 0.433,
+        "drop 25%": 0.065,
+        "rise 50%": 0.198,
+        "rise 100%": 0.896
+      },
+      "false_alarms_per_30_untouched_days": 0.3
+    },
+    "statistical_as_used_in_the_app": {
+      "threshold": 3.0,
+      "precision": 0.989,
+      "recall": 0.356,
+      "f1": 0.524,
+      "roc_auc": 0.884,
+      "recall_by_change": {
+        "drop 60%": 0.706,
+        "drop 40%": 0.381,
+        "drop 25%": 0.047,
+        "rise 50%": 0.188,
+        "rise 100%": 0.462
+      },
+      "false_alarms_per_30_untouched_days": 0.0
+    }
+  }
+}

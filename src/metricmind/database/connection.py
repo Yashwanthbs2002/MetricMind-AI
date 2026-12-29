@@ -24,3 +24,16 @@ def build_url(settings: Settings) -> URL:
 @lru_cache
 def get_engine() -> Engine:
     return create_engine(build_url(get_settings()), pool_pre_ping=True)
+
+
+@lru_cache
+def get_reader_engine() -> Engine | None:
+    """Return a connection that can only read, or None when it is not set up."""
+    settings = get_settings()
+    if settings.db_reader_password is None:
+        return None
+    url = build_url(settings).set(
+        username=settings.db_reader_user,
+        password=settings.db_reader_password.get_secret_value(),
+    )
+    return create_engine(url, pool_pre_ping=True)

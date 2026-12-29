@@ -1,0 +1,208 @@
+{
+  "note": "All cases are simulated changes to real data. Real faults may be harder.",
+  "rules": {
+    "known_types": {
+      "cases": 144,
+      "accuracy": 0.75,
+      "average_f1": 0.716,
+      "by_verdict": {
+        "business_change": {
+          "precision": 0.963,
+          "recall": 0.433,
+          "f1": 0.598,
+          "cases": 60
+        },
+        "data_problem": {
+          "precision": 0.983,
+          "recall": 0.983,
+          "f1": 0.983,
+          "cases": 60
+        },
+        "not_enough_evidence": {
+          "precision": 0.404,
+          "recall": 0.958,
+          "f1": 0.568,
+          "cases": 24
+        }
+      },
+      "confusion_matrix": {
+        "order": [
+          "business_change",
+          "data_problem",
+          "not_enough_evidence"
+        ],
+        "rows_are_truth": [
+          [
+            26,
+            1,
+            33
+          ],
+          [
+            0,
+            59,
+            1
+          ],
+          [
+            1,
+            0,
+            23
+          ]
+        ]
+      }
+    },
+    "hidden_fault_accuracy": 0.6
+  },
+  "random_forest": {
+    "known_types": {
+      "cases": 144,
+      "accuracy": 0.806,
+      "average_f1": 0.751,
+      "by_verdict": {
+        "business_change": {
+          "precision": 0.762,
+          "recall": 0.8,
+          "f1": 0.78,
+          "cases": 60
+        },
+        "data_problem": {
+          "precision": 0.918,
+          "recall": 0.933,
+          "f1": 0.926,
+          "cases": 60
+        },
+        "not_enough_evidence": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.545,
+          "cases": 24
+        }
+      },
+      "confusion_matrix": {
+        "order": [
+          "business_change",
+          "data_problem",
+          "not_enough_evidence"
+        ],
+        "rows_are_truth": [
+          [
+            48,
+            5,
+            7
+          ],
+          [
+            3,
+            56,
+            1
+          ],
+          [
+            12,
+            0,
+            12
+          ]
+        ]
+      }
+    },
+    "hidden_fault_accuracy": 0.35,
+    "roc_auc_known_types": 0.92,
+    "most_used_facts": {
+      "size_of_score": 0.174,
+      "check_empty_categories": 0.165,
+      "change_percent": 0.14,
+      "score": 0.136,
+      "check_duplicate_orders": 0.117,
+      "check_orders_without_items": 0.103
+    }
+  },
+  "accuracy_by_scenario": {
+    "missing_day": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.92
+    },
+    "cut_off_day": {
+      "cases": 12,
+      "rules": 0.92,
+      "random_forest": 0.92
+    },
+    "loaded_twice": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.92
+    },
+    "lost_items": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.92
+    },
+    "lost_categories": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 1.0
+    },
+    "everything_falls": {
+      "cases": 12,
+      "rules": 0.67,
+      "random_forest": 0.42
+    },
+    "everything_rises": {
+      "cases": 12,
+      "rules": 0.75,
+      "random_forest": 1.0
+    },
+    "state_falls": {
+      "cases": 12,
+      "rules": 0.0,
+      "random_forest": 0.58
+    },
+    "state_rises": {
+      "cases": 12,
+      "rules": 0.67,
+      "random_forest": 1.0
+    },
+    "category_rises": {
+      "cases": 12,
+      "rules": 0.08,
+      "random_forest": 1.0
+    },
+    "quiet": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.42
+    },
+    "quiet_revenue": {
+      "cases": 12,
+      "rules": 0.92,
+      "random_forest": 0.58
+    },
+    "wrong_price_unit": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.5
+    },
+    "wrong_state_codes": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.0
+    },
+    "lost_time_of_day": {
+      "cases": 12,
+      "rules": 1.0,
+      "random_forest": 0.92
+    },
+    "sent_again_later": {
+      "cases": 12,
+      "rules": 0.0,
+      "random_forest": 0.0
+    },
+    "random_rows_lost": {
+      "cases": 12,
+      "rules": 0.0,
+      "random_forest": 0.33
+    }
+  },
+  "root_cause": {
+    "cases": 36,
+    "correct_group_first": 0.972,
+    "correct_group_in_top_3": 1.0
+  }
+}

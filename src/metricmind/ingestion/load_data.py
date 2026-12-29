@@ -1,12 +1,18 @@
-"""Load the Olist CSV files into PostgreSQL. Safe to run again."""
+"""Load the Olist data into PostgreSQL. Safe to run again.
 
+Run: python -m metricmind.ingestion.load_data
+"""
+
+import argparse
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import NamedTuple
 
-from sqlalchemy import Connection, Engine, inspect, text
+from sqlalchemy import Connection, Engine, create_engine, inspect, text
 
-from metricmind.config import PROJECT_ROOT
+from metricmind.config import PROJECT_ROOT, get_settings
 from metricmind.database.connection import get_engine
+from metricmind.ingestion.from_database import export_tables
 from metricmind.ingestion.sources import SOURCES, Source
 
 RAW_DATA = PROJECT_ROOT / "data" / "raw"
@@ -153,18 +159,41 @@ def load_source(engine: Engine, source: Source, folder: Path) -> LoadResult:
     return result
 
 
-def main() -> None:
-    missing_files = [s.file_name for s in SOURCES if not (RAW_DATA / s.file_name).exists()]
+def load_folder(engine: Engine, folder: Path) -> dict[str, LoadResult]:
+    """Load all seven files from a folder. Stop at the first file that fails."""
+    missing_files = [s.file_name for s in SOURCES if not (folder / s.file_name).exists()]
     if missing_files:
-        raise SystemExit(f"Not found in {RAW_DATA}: {', '.join(missing_files)}")
+        raise FileNotFoundError(f"Not found in {folder}: {', '.join(missing_files)}")
+    return {source.table: load_source(engine, source, folder) for source in SOURCES}
 
-    engine = get_engine()
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Load the source data into PostgreSQL.")
+    parser.add_argument("--folder", type=Path, default=RAW_DATA, help="where the CSV files are")
+    parser.add_argument(
+        "--from-database",
+        action="store_true",
+        help="read the tables from SOURCE_DATABASE_URL in place of files",
+    )
+    arguments = parser.parse_args()
+
+    try:
+        if arguments.from_database:
+            url = get_settings().source_database_url
+            if url is None:
+                raise SystemExit("SOURCE_DATABASE_URL is not set. Add it to your .env file.")
+            with TemporaryDirectory() as folder:
+                export_tables(create_engine(url.get_secret_value()), Path(folder))
+                results = load_folder(get_engine(), Path(folder))
+        else:
+            results = load_folder(get_engine(), arguments.folder)
+    except FileNotFoundError as error:
+        raise SystemExit(str(error)) from error
+
     print(f"{'table':<20}{'read':>9}{'loaded':>9}{'rejected':>10}")
-    for source in SOURCES:
-        result = load_source(engine, source, RAW_DATA)
+    for table, result in results.items():
         print(
-            f"{source.table:<20}{result.rows_read:>9,}"
-            f"{result.rows_loaded:>9,}{result.rows_rejected:>10,}"
+            f"{table:<20}{result.rows_read:>9,}{result.rows_loaded:>9,}{result.rows_rejected:>10,}"
         )
 
 

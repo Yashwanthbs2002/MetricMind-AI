@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
 from metricmind.config import Settings, get_settings
-from metricmind.database.connection import build_url, get_engine
+from metricmind.database.connection import build_url
 
 needs_database = pytest.mark.skipif(
     get_settings().db_password is None,
@@ -21,8 +21,8 @@ INSERT_CUSTOMER = text(
 
 
 @pytest.fixture
-def connection():
-    with get_engine().connect() as connection:
+def connection(engine):
+    with engine.connect() as connection:
         yield connection
         connection.rollback()
 

@@ -1,0 +1,33 @@
+{
+  "questions": 43,
+  "passages": 48,
+  "methods": {
+    "by_words": {
+      "right_passage_first": 0.651,
+      "right_passage_in_top_3": 0.814,
+      "right_passage_in_top_5": 0.837,
+      "mean_reciprocal_rank": 0.734
+    },
+    "by_meaning": {
+      "right_passage_first": 0.721,
+      "right_passage_in_top_3": 0.86,
+      "right_passage_in_top_5": 0.953,
+      "mean_reciprocal_rank": 0.809
+    },
+    "combined_as_used_in_the_app": {
+      "right_passage_first": 0.674,
+      "right_passage_in_top_3": 0.907,
+      "right_passage_in_top_5": 0.977,
+      "mean_reciprocal_rank": 0.797
+    }
+  },
+  "minimum_similarity": 0.25,
+  "unanswerable_questions_with_no_result": "8 of 8",
+  "missed": [
+    {
+      "question": "Can I overrule the system's decision?",
+      "right": "Reviewing a verdict",
+      "first_result": null
+    }
+  ]
+}

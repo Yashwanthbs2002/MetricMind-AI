@@ -1,14 +1,14 @@
 # Database schema
 
-Status: the tables can be created, and the Olist files can be loaded with `python -m metricmind.ingestion.load_data`.
+Create everything with `python -m metricmind.database.create_tables`. It runs each file in
+[sql/](../sql) once, inside one transaction.
 
-Create them with `python -m metricmind.database.create_tables`.
-
-The tables are defined in [sql/001_create_tables.sql](../sql/001_create_tables.sql).
-
-- `core` holds clean business data.
-- `staging` holds incoming rows as plain text, before they are checked.
-- `audit` holds the history of each load and every rejected row.
+| Schema | Content | File |
+| --- | --- | --- |
+| `core` | Clean business data | 001_create_tables.sql |
+| `audit` | Load history and rejected rows | 001_create_tables.sql |
+| `staging` | Incoming rows as plain text, before they are checked | 002_create_staging.sql |
+| `analytics` | Views with the business terms, and stored results | 003_create_analytics.sql |
 
 ```mermaid
 erDiagram
@@ -27,3 +27,9 @@ erDiagram
 - Postal codes are stored as text, because numbers lose the first zero.
 - `customer_id` is new for every order. `customer_unique_id` identifies the person.
 - Reviews and geolocation are not loaded, because no current metric uses them.
+- The views `order_facts` and `item_facts` define "new customer" and "revenue" once. Every
+  metric, check and tool reads them, so two pages can never show two definitions.
+- Investigations are stored as `jsonb`. Their content is only read as a whole, and its shape
+  still changes, so separate tables would add work without a benefit. Fields that are used in
+  filters, such as the metric and the verdict, are normal columns.
+- The account `metricmind_reader` can only read. The assistant uses it for everything.

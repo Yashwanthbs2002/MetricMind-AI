@@ -122,8 +122,14 @@ ORDERS = Source(
         not_in_list(
             "order_status",
             (
-                "created", "approved", "invoiced", "processing",
-                "shipped", "delivered", "canceled", "unavailable",
+                "created",
+                "approved",
+                "invoiced",
+                "processing",
+                "shipped",
+                "delivered",
+                "canceled",
+                "unavailable",
             ),
         ),
         missing("order_purchase_timestamp"),

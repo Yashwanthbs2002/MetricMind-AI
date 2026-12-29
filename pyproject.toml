@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "metricmind"
-version = "0.1.0"
+version = "1.0.0"
 requires-python = ">=3.12"
 
 [tool.setuptools.packages.find]
@@ -12,3 +12,12 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# "." makes the api and evals folders importable in tests.
+pythonpath = [".", "frontend"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

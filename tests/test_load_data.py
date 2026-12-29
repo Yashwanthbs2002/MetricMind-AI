@@ -1,12 +1,13 @@
 """Tests for the loader. They use the metricmind_test database, never the real one."""
 
+import pandas as pd
 import pytest
 from sqlalchemy import create_engine, text
 
 from metricmind.config import get_settings
-from metricmind.database.connection import build_url
-from metricmind.database.create_tables import create_tables
-from metricmind.ingestion.load_data import load_source
+from metricmind.ingestion.from_database import export_tables
+from metricmind.ingestion.load_data import load_folder, load_source
+from metricmind.ingestion.sample_data import write_sample_files
 from metricmind.ingestion.sources import CUSTOMERS, ORDER_ITEMS, PRODUCTS
 
 pytestmark = pytest.mark.skipif(
@@ -17,16 +18,6 @@ pytestmark = pytest.mark.skipif(
 CUSTOMER_HEADER = (
     "customer_id,customer_unique_id,customer_zip_code_prefix,customer_city,customer_state\n"
 )
-
-
-@pytest.fixture
-def engine():
-    engine = create_engine(build_url(get_settings()).set(database="metricmind_test"))
-    with engine.begin() as connection:
-        connection.execute(text("DROP SCHEMA IF EXISTS core, audit, staging CASCADE"))
-    create_tables(engine)
-    yield engine
-    engine.dispose()
 
 
 def write_customers(folder, rows):
@@ -124,3 +115,25 @@ def test_failed_load_changes_nothing_and_is_recorded(engine, tmp_path):
         ("succeeded",),
         ("failed",),
     ]
+
+
+def test_missing_file_is_named(engine, tmp_path):
+    with pytest.raises(FileNotFoundError, match="olist_orders_dataset.csv"):
+        load_folder(engine, tmp_path)
+
+
+def test_tables_of_another_database_can_be_exported(tmp_path):
+    """SQLite plays the other database, so the test needs no second server."""
+    files, exported = tmp_path / "files", tmp_path / "exported"
+    exported.mkdir()
+    write_sample_files(files)
+    source = create_engine(f"sqlite:///{tmp_path / 'source.db'}")
+    for file in files.glob("*.csv"):
+        pd.read_csv(file, dtype=str).to_sql(file.stem, source, index=False)
+
+    export_tables(source, exported)
+    source.dispose()
+
+    for file in files.glob("*.csv"):
+        copy = pd.read_csv(exported / file.name, dtype=str)
+        pd.testing.assert_frame_equal(copy, pd.read_csv(file, dtype=str))

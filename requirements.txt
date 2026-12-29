@@ -1,16 +1,26 @@
 # Settings
 pydantic-settings==2.16.4
 
-# Testing
-pytest==9.2.0
-
-
-# Data and notebooks
-pandas==3.1.2
-matplotlib==3.11.2
-ipykernel==7.4.0
-notebook==7.7.0
-
 # Database
 SQLAlchemy==2.1.10
 psycopg[binary]==3.3.11
+
+# Data and models
+pandas==3.1.2
+scikit-learn==1.10.0
+
+# API
+fastapi==0.170.1
+uvicorn==0.58.0
+
+# Dashboard
+streamlit==1.69.0
+plotly==7.3.0
+httpx==0.29.0
+
+# Language model and document search
+langchain-core==1.9.7
+langchain-google-genai==4.6.1
+chromadb==1.5.9
+# chromadb 1.5.9 does not work with tokenizers 1.0, which pip would choose.
+tokenizers==0.23.3

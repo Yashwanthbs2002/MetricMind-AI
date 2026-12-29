@@ -20,12 +20,25 @@ class Settings(BaseSettings):
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     gemini_api_key: SecretStr | None = None
+    llm_model: str = "gemini-3.8-flash"
 
     db_host: str = "localhost"
     db_port: int = 5432
     db_name: str = "metricmind"
     db_user: str = "metricmind_app"
     db_password: SecretStr | None = None
+
+    # A second database account that can only read. The assistant's SQL tool uses it.
+    db_reader_user: str = "metricmind_reader"
+    db_reader_password: SecretStr | None = None
+
+    # Optional: load the source tables from another database in place of CSV files.
+    source_database_url: SecretStr | None = None
+
+    # People must enter this key before they use a feature that costs money.
+    app_access_key: SecretStr | None = None
+    # Not "localhost": Windows first tries another address for it, which costs two seconds.
+    api_url: str = "http://127.0.0.1:8000"
 
 
 @lru_cache
