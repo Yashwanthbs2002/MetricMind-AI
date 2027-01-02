@@ -101,7 +101,6 @@ http://localhost:8000/docs.
 - [Prompts](docs/prompts.md), [document search](docs/rag.md) and the assistant's limits
 - [API](docs/api.md), [tests](docs/testing.md) and [deployment](docs/deployment.md)
 - [Known limitations and next steps](docs/limitations.md)
-- [Learning guide](docs/learning-guide.md) and [interview guide](docs/interview-guide.md)
 
 ## Data
 
